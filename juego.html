@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi primer juego</title>
+</head>
+<body>
+
+<h2>🎮 Mi primer juego</h2>
+
+<p>Pregunta: ¿Cuánto es 2 + 2?</p>
+
+<button onclick="correcto()">4</button>
+<button onclick="incorrecto()">5</button>
+
+<p>Puntaje: <span id="puntos">0</span></p>
+<p>Mejor puntaje: <span id="mejor">0</span></p>
+
+<script>
+let puntos = 0;
+let mejor = localStorage.getItem("mejor") || 0;
+document.getElementById("mejor").innerText = mejor;
+
+function correcto() {
+  puntos = 10;
+  document.getElementById("puntos").innerText = puntos;
+
+  if (puntos > mejor) {
+    localStorage.setItem("mejor", puntos);
+    document.getElementById("mejor").innerText = puntos;
+  }
+}
+
+function incorrecto() {
+  alert("Incorrecto, intenta otra vez");
+}
+</script>
+
+</body>
+</html>
